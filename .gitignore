@@ -1,0 +1,22 @@
+# Compilación de Maven
+target/
+*.class
+*.war
+*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+nbproject/private/
+nbactions.xml
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Registros
+*.log

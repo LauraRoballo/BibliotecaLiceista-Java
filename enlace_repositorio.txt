@@ -1,0 +1,7 @@
+Evidencia: Codificación de módulos del software - GA7-220501096-AA2-EV01
+Aprendiz: Laura Daniela Roballo Herrera
+Proyecto: Sistema de Gestión Bibliotecaria - Liceo Femenino Mercedes Nariño
+Tecnología: Java 17 - Servlets/JSP - JDBC - SQL Server
+
+Repositorio GitHub:
+https://github.com/LauraRoballo/BibliotecaLiceista-Java
