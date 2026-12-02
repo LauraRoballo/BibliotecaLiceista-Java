@@ -1,0 +1,50 @@
+<%-- Inicio del panel de Administrador (equivale a AdminLayout.razor).
+     Se incluye con <%@ include %> y se cierra con panelFin.jspf.
+     Cada servlet indica la opción del menú con request.setAttribute("menuActivo", ...). --%>
+<%@ include file="/WEB-INF/jsp/comun/navbar.jspf" %>
+<c:set var="raiz" value="${pageContext.request.contextPath}" />
+
+<div class="panel-layout rol-admin">
+    <aside class="panel-sidebar">
+        <div class="panel-sidebar-header">
+            <i class="bi bi-shield-lock rol-icono"></i>
+            <div>
+                <h5>Administrador</h5>
+                <small>Panel de gestión</small>
+            </div>
+        </div>
+        <ul class="panel-sidebar-nav">
+            <li><a href="${raiz}/admin/dashboard" class="${menuActivo == 'dashboard' ? 'activo' : ''}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+            <li><a href="${raiz}/admin/usuarios" class="${menuActivo == 'usuarios' ? 'activo' : ''}"><i class="bi bi-people"></i> Gestión de Usuarios</a></li>
+            <li><a href="${raiz}/libros" class="${menuActivo == 'libros' ? 'activo' : ''}"><i class="bi bi-journal-bookmark"></i> Gestión de Libros</a></li>
+            <li><a href="${raiz}/admin/modulo?nombre=prestamos" class="${menuActivo == 'prestamos' ? 'activo' : ''}"><i class="bi bi-arrow-left-right"></i> Préstamos</a></li>
+            <li><a href="${raiz}/admin/modulo?nombre=devoluciones" class="${menuActivo == 'devoluciones' ? 'activo' : ''}"><i class="bi bi-arrow-return-left"></i> Devoluciones</a></li>
+            <li><a href="${raiz}/admin/modulo?nombre=reservas" class="${menuActivo == 'reservas' ? 'activo' : ''}"><i class="bi bi-calendar-check"></i> Reservas</a></li>
+            <li><a href="${raiz}/admin/modulo?nombre=reportes" class="${menuActivo == 'reportes' ? 'activo' : ''}"><i class="bi bi-bar-chart-line"></i> Reportes y Estadísticas</a></li>
+            <li><a href="${raiz}/admin/modulo?nombre=notificaciones" class="${menuActivo == 'notificaciones' ? 'activo' : ''}"><i class="bi bi-bell"></i> Notificaciones</a></li>
+            <li><a href="${raiz}/admin/modulo?nombre=configuracion" class="${menuActivo == 'configuracion' ? 'activo' : ''}"><i class="bi bi-gear"></i> Configuración</a></li>
+            <li><a href="${raiz}/admin/modulo?nombre=perfil" class="${menuActivo == 'perfil' ? 'activo' : ''}"><i class="bi bi-person-circle"></i> Perfil</a></li>
+        </ul>
+    </aside>
+
+    <div class="panel-content">
+        <div class="panel-topbar">
+            <span class="rol-pill"><i class="bi bi-shield-lock"></i> Administrador</span>
+            <div class="panel-topbar-acciones">
+                <span><i class="bi bi-person"></i> <c:out value="${sessionScope.usuarioSesion.nombreCompleto}" /></span>
+                <a href="${raiz}/cerrar-sesion"><i class="bi bi-box-arrow-right"></i> Cerrar sesión</a>
+            </div>
+        </div>
+
+        <c:if test="${not empty mensajeExito}">
+            <div class="alert alert-success alert-dismissible fade show">
+                <c:out value="${mensajeExito}" />
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        </c:if>
+        <c:if test="${not empty mensajeError}">
+            <div class="alert alert-danger alert-dismissible fade show">
+                <c:out value="${mensajeError}" />
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+            </div>
+        </c:if>

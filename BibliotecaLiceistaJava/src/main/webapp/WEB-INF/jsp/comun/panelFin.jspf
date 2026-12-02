@@ -1,0 +1,5 @@
+<%-- Cierre del panel de Administrador (abre en panelInicio.jspf) --%>
+    </div>
+</div>
+
+<%@ include file="/WEB-INF/jsp/comun/footer.jspf" %>

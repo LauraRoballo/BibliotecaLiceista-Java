@@ -1,0 +1,7 @@
+<%-- Encabezado institucional (equivale a NavbarBiblioteca.razor) --%>
+<nav class="navbar navbarBiblioteca">
+    <div class="container">
+        <img src="${pageContext.request.contextPath}/img/Escudo.png" class="logoBiblioteca" alt="Escudo" />
+        <span class="navbar-brand">Biblioteca Liceísta</span>
+    </div>
+</nav>
